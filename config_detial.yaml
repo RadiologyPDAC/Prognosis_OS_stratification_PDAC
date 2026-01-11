@@ -1,0 +1,44 @@
+# data
+radio_dir: F:\OK_PDAC\OS_prediction-V3\data
+# clinical_data
+clinic_file: F:\OK_PDAC\OS_prediction-V3\data\clinical.csv
+# group
+label_file: split_info\label-RND-37.csv
+# group
+dataset_column: group
+# outcome column
+event_col: event
+# survival time 
+duration_col: duration
+# cohort
+subsets: [train, val, test, test2]
+
+### ------------------------ DL ------------------------ ###
+# split_info
+train_file: split_info/train-RND-37.txt
+val_file: split_info/val-RND-37.txt
+# data pattern
+data_pattern: F:\OK_PDAC\OS_prediction-V3\data\crop2d
+# 2.5D DL
+train25d_file: split_info/train25d-RND-37.txt
+val25d_file: split_info/val25d-RND-37.txt
+data25d_pattern: F:\OK_PDAC\OS_prediction-V3\data\crop2.5d
+in_channels: 3
+# model types
+model_names: [resnet50, resnet101, resnet152]
+# models location
+model_root: dl_models
+model25d_root: dl25d_models
+epoch: 300
+# best model
+dl_sel_model: resnet152
+dl_sel_epoch: 280
+dl25d_sel_model: resnet152
+dl25d_sel_epoch: 198
+
+### ------------------------ Radiomics ------------------------ ###
+extractor_settings: F:\OK_PDAC\OS_prediction-V3\code/exampleCT.yaml
+with_fd: False
+with_top: False
+with_hessian: False
+pvalue: 0.05
